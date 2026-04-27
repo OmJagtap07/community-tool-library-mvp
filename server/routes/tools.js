@@ -21,8 +21,8 @@ router.post("/tools", async (req, res) => {
     isAvailable: true
   };
 
-  // THE BUG: We skip prisma.tool.create() and return a mock object
-  const tool = { id: Date.now(), ...toolData };
+  // Fixed: Create the tool using Prisma database
+  const tool = await prisma.tool.create({ data: toolData });
 
   res.status(201).json(tool);
 });
