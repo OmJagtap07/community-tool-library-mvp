@@ -10,22 +10,16 @@ const ToolCard = ({ tool, onUpdate }) => {
   const handleBorrow = async () => {
     setBorrowError(false);
     setIsLoading(true);
-    
+
     try {
-      // BUG 2 (Existing): Wrong endpoint
-      const response = await fetch(`/api/tool/${tool.id}`, { method: 'PATCH' });
-      
+      // Fixed
+      const response = await fetch(`/api/tools/${tool.id}`, { method: 'PATCH' });
+
       if (response.ok) {
         const updatedFromDB = await response.json();
-        
-        // MAJOR FRONTEND BUG 4: Logic Error - Incorrect Toggle
-        // Instead of passing the updated tool from the DB, we create a broken object locally.
-        const brokenUpdate = {
-          ...tool,
-          isAvailable: tool.isAvailable // This doesn't actually toggle!
-        };
-        
-        onUpdate(brokenUpdate);
+
+        // Fixed: Use updatedFromDB
+        onUpdate(updatedFromDB);
       } else {
         setBorrowError(true);
       }
